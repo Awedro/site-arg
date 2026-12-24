@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --win-desktop: #008080;
+    --win-desktop-dot: #007373;
+    --win-face: #c0c0c0;
+    --win-light: #ffffff;
+    --win-highlight: #dfdfdf;
+    --win-shadow: #808080;
+    --win-dark: #000000;
+    --win-navy: #000080;
+    --win-navy-end: #1084d0;
+    --win-lcd-bg: #081208;
+    --win-lcd-fg: #58ff7a;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+  }
+
+  body {
+    background-color: var(--win-desktop);
+    color: var(--win-dark);
+    font-family: "PT Sans", Tahoma, "MS Sans Serif", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.win95-desktop {
+  background-color: var(--win-desktop);
+  background-image: radial-gradient(var(--win-desktop-dot) 1px, transparent 1px);
+  background-size: 4px 4px;
+}
+
+.win95-window {
+  background-color: var(--win-face);
+  box-shadow:
+    inset 1px 1px 0 var(--win-highlight),
+    inset -1px -1px 0 var(--win-shadow),
+    inset 2px 2px 0 var(--win-light),
+    inset -2px -2px 0 var(--win-dark),
+    6px 6px 0 rgba(0, 0, 0, 0.35);
+}
+
+.win95-titlebar {
+  background: linear-gradient(90deg, var(--win-navy) 0%, var(--win-navy-end) 100%);
+}
+
+.win95-inset {
+  box-shadow:
+    inset 1px 1px 0 var(--win-shadow),
+    inset -1px -1px 0 var(--win-light),
+    inset 2px 2px 0 var(--win-dark),
+    inset -2px -2px 0 var(--win-highlight);
+}
+
+.win95-inset-thin {
+  box-shadow:
+    inset 1px 1px 0 var(--win-shadow),
+    inset -1px -1px 0 var(--win-light);
+}
+
+.win95-btn {
+  background-color: var(--win-face);
+  color: var(--win-dark);
+  box-shadow:
+    inset 1px 1px 0 var(--win-light),
+    inset -1px -1px 0 var(--win-dark),
+    inset 2px 2px 0 var(--win-highlight),
+    inset -2px -2px 0 var(--win-shadow);
+  transition: transform 80ms ease;
+}
+
+.win95-btn:hover:not(:disabled) {
+  background-color: #cacaca;
+}
+
+.win95-btn:active:not(:disabled),
+.win95-btn-pressed {
+  background-color: #b4b4b4;
+  box-shadow:
+    inset 1px 1px 0 var(--win-dark),
+    inset -1px -1px 0 var(--win-light),
+    inset 2px 2px 0 var(--win-shadow),
+    inset -2px -2px 0 var(--win-highlight);
+}
+
+.win95-btn:focus-visible,
+.win95-range:focus-visible {
+  outline: 2px dotted #000000;
+  outline-offset: -4px;
+}
+
+.win95-lcd {
+  background-color: var(--win-lcd-bg);
+  color: var(--win-lcd-fg);
+  font-family: "IBM Plex Mono", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Classic 90s beveled range sliders */
+.win95-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.win95-range::-webkit-slider-runnable-track {
+  height: 10px;
+  background-color: #a8a8a8;
+  box-shadow:
+    inset 1px 1px 0 var(--win-dark),
+    inset -1px -1px 0 var(--win-light),
+    inset 2px 2px 0 var(--win-shadow);
+}
+
+.win95-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 24px;
+  margin-top: -7px;
+  background-color: var(--win-face);
+  box-shadow:
+    inset 1px 1px 0 var(--win-light),
+    inset -1px -1px 0 var(--win-dark),
+    inset 2px 2px 0 var(--win-highlight),
+    inset -2px -2px 0 var(--win-shadow);
+}
+
+.win95-range::-moz-range-track {
+  height: 10px;
+  background-color: #a8a8a8;
+  border: none;
+  box-shadow:
+    inset 1px 1px 0 var(--win-dark),
+    inset -1px -1px 0 var(--win-light),
+    inset 2px 2px 0 var(--win-shadow);
+}
+
+.win95-range::-moz-range-thumb {
+  width: 16px;
+  height: 24px;
+  border: none;
+  border-radius: 0;
+  background-color: var(--win-face);
+  box-shadow:
+    inset 1px 1px 0 var(--win-light),
+    inset -1px -1px 0 var(--win-dark),
+    inset 2px 2px 0 var(--win-highlight),
+    inset -2px -2px 0 var(--win-shadow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .win95-btn {
+    transition: none;
+  }
+}

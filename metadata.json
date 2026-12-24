@@ -1,0 +1,6 @@
+{
+  "name": "Медиапроигрыватель 95",
+  "description": "Ретро-видеоплеер в стиле 90-х годов.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
