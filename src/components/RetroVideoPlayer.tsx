@@ -18,7 +18,7 @@ import {
   VolumeOnIcon,
 } from './RetroIcons';
 
-const VIDEO_SRC = buildVideoUrl(import.meta.env.BASE_URL);
+const VIDEO_SRC = 'sha256:3537a887754a8bffd7aced9c85c49506789dca005f4fa97f08a99d2f874e850a.mp4';
 
 export function RetroVideoPlayer() {
   const windowRef = useRef<HTMLElement>(null);
